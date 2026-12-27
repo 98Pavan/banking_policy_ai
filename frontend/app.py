@@ -77,6 +77,23 @@ st.markdown("""
 [data-testid="stSidebar"] .stButton button p {
     color: white !important;
 }
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"] {
+    background-color: #102744 !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #ffffff !important;
+}
+
+[data-testid="stSidebar"] .stButton button {
+    background-color: #2563eb !important;
+    color: white !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
