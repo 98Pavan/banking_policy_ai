@@ -20,3 +20,6 @@ database/
 # Operating system
 .DS_Store
 Thumbs.db
+
+documents/
+models/

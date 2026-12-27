@@ -1,0 +1,12 @@
+streamlit
+fastapi
+uvicorn
+chromadb
+langchain
+langchain-google-genai
+langchain-community
+pypdf
+python-dotenv
+pytest
+requests
+tokenizers==0.22.2
