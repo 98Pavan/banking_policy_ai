@@ -11,19 +11,21 @@ st.set_page_config(
 
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
-# ---------------- CSS ----------------
+# ================= UI DESIGN =================
 
 st.markdown("""
 <style>
+
+/* Main background */
 .stApp {
-    background-color: #f4f7fb;
+    background-color: #f1f5f9;
 }
 
-/* Dark sidebar */
+/* Complete sidebar background */
 [data-testid="stSidebar"],
 [data-testid="stSidebarContent"],
 [data-testid="stSidebarUserContent"] {
-    background-color: #102744 !important;
+    background-color: #0f172a !important;
 }
 
 /* Sidebar text */
@@ -31,66 +33,132 @@ st.markdown("""
     color: #e2e8f0 !important;
 }
 
-/* Upload area */
-[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
-    background-color: #1e3a5f !important;
+/* Upload section */
+[data-testid="stSidebar"] [data-testid="stFileUploader"] {
+    background-color: #172b46 !important;
+    padding: 15px;
+    border-radius: 14px;
+}
+
+/* Upload dropzone */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #203a5c !important;
     border: 2px dashed #60a5fa !important;
-    border-radius: 12px;
+    border-radius: 12px !important;
+}
+
+/* Upload text */
+[data-testid="stFileUploaderDropzone"] * {
+    color: #e2e8f0 !important;
+}
+
+/* Uploaded document row */
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFile"] > div {
+    background-color: #203a5c !important;
+    color: #ffffff !important;
+    border-radius: 8px;
 }
 
 /* Sidebar buttons */
 [data-testid="stSidebar"] button {
     background-color: #2563eb !important;
-    color: #ffffff !important;
+    color: white !important;
     border: none !important;
+    border-radius: 10px !important;
+}
+
+/* Sidebar alerts */
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stAlert"] > div {
+    background-color: #164e63 !important;
+    color: #cffafe !important;
+}
+
+/* Custom processing card */
+.status-card {
+    background: #1e3a5f;
+    color: #e2e8f0;
+    border-left: 4px solid #38bdf8;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* Success card */
+.success-card {
+    background: #064e3b;
+    color: #a7f3d0;
+    border-left: 4px solid #34d399;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* Error card */
+.error-card {
+    background: #7f1d1d;
+    color: #fecaca;
+    padding: 15px;
     border-radius: 10px;
 }
 
-/* Uploaded files */
-[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
-    background-color: #1e3a5f !important;
-    border-radius: 8px;
+/* Document card */
+.document-card {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
 }
 
-/* Processing and status messages */
-[data-testid="stSidebar"] [data-testid="stAlert"] {
-    background-color: #164e63 !important;
-    border: 1px solid #22d3ee !important;
-}
-
-/* Sidebar divider */
-[data-testid="stSidebar"] hr {
-    border-color: #426184 !important;
-}
-
-/* Main dashboard */
+/* Main header */
 .hero {
-    background: linear-gradient(120deg, #102744, #2563eb);
-    padding: 30px;
-    border-radius: 18px;
-    margin-bottom: 24px;
+    background: linear-gradient(120deg, #0f172a, #1d4ed8);
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-    color: #ffffff !important;
+    color: white !important;
+    font-size: 34px;
     margin: 0;
 }
 
 .hero p {
     color: #dbeafe !important;
+    margin-bottom: 0;
+    font-size: 16px;
 }
 
+/* Feature cards */
+.feature-card {
+    background: white;
+    border: 1px solid #dbe3ef;
+    border-radius: 15px;
+    padding: 22px;
+    color: #17365d;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+/* Chat messages */
 [data-testid="stChatMessage"] {
-    background-color: #ffffff;
-    border: 1px solid #dce5f0;
+    background: white;
+    border: 1px solid #dbe3ef;
     border-radius: 16px;
     padding: 16px;
     margin-bottom: 12px;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
-# ---------------- SESSION ----------------
+# ================= SESSION =================
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -99,7 +167,7 @@ if "documents" not in st.session_state:
     st.session_state.documents = []
 
 
-# ---------------- SOURCES ----------------
+# ================= SOURCES =================
 
 def display_sources(sources):
     seen = set()
@@ -111,6 +179,7 @@ def display_sources(sources):
 
             name = source.get("source", "Policy Document")
             page = source.get("page", 1)
+
             key = (name, page)
 
             if key in seen:
@@ -120,15 +189,17 @@ def display_sources(sources):
 
             title = Path(name).stem.replace("_", " ").title()
 
-            st.markdown(f"**📄 {title}**")
-            st.caption(f"Policy document · Page {page}")
+            st.write(f"📄 {title}")
+            st.caption(f"Page {page}")
 
 
-# ---------------- SIDEBAR ----------------
+# ================= SIDEBAR =================
 
 with st.sidebar:
+
     st.title("🏦 Banking Policy AI")
     st.caption("Intelligent Banking Assistant")
+
     st.divider()
 
     st.subheader("📂 Policy Documents")
@@ -139,43 +210,69 @@ with st.sidebar:
         accept_multiple_files=True
     )
 
-    if st.button("Upload Documents", use_container_width=True):
+    if st.button("⬆️ Upload Documents", use_container_width=True):
+
         if not files:
             st.warning("Select a PDF first.")
 
         for file in files or []:
+
             if file.name in st.session_state.documents:
                 continue
 
+            status = st.empty()
+
             try:
-                with st.spinner(f"Processing {file.name}..."):
-                    response = requests.post(
-                        f"{API_URL}/upload",
-                        files={
-                            "file": (
-                                file.name,
-                                file.getvalue(),
-                                "application/pdf"
-                            )
-                        },
-                        timeout=120
-                    )
-                    response.raise_for_status()
+                status.markdown(
+                    '<div class="status-card">'
+                    '⏳ Processing document...'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
+
+                response = requests.post(
+                    f"{API_URL}/upload",
+                    files={
+                        "file": (
+                            file.name,
+                            file.getvalue(),
+                            "application/pdf"
+                        )
+                    },
+                    timeout=120
+                )
+
+                response.raise_for_status()
 
                 st.session_state.documents.append(file.name)
-                st.success(f"Uploaded: {file.name}")
 
-            except requests.RequestException as e:
-                st.error(f"Upload failed: {e}")
+                status.markdown(
+                    '<div class="success-card">'
+                    '✓ Document uploaded successfully'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
+
+            except requests.RequestException:
+                status.markdown(
+                    '<div class="error-card">'
+                    'Upload failed. Please try again.'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
 
     st.divider()
-    st.subheader("📄 Uploaded Documents")
 
-    for doc in st.session_state.documents:
-        st.write(f"📄 {doc}")
+    st.subheader("📄 Uploaded Documents")
 
     if not st.session_state.documents:
         st.caption("No documents uploaded this session.")
+
+    for doc in st.session_state.documents:
+        st.markdown(
+            f'<div class="document-card">📄 {doc}</div>',
+            unsafe_allow_html=True
+        )
 
     st.divider()
 
@@ -184,43 +281,68 @@ with st.sidebar:
         st.rerun()
 
 
-# ---------------- MAIN DASHBOARD ----------------
+# ================= MAIN DASHBOARD =================
 
 st.markdown("""
 <div class="hero">
     <h1>🏦 Banking Policy Assistant</h1>
-    <p>Ask questions and discover answers from your banking policies.</p>
+    <p>AI-powered banking policy search and document analysis.</p>
 </div>
 """, unsafe_allow_html=True)
 
+
 if not st.session_state.messages:
+
     st.subheader("How can I help you today?")
-    st.caption("Upload a policy PDF and ask a question.")
+    st.caption("Upload your policy documents and ask a question.")
 
     col1, col2, col3 = st.columns(3)
 
-    col1.info("🏠 Loan Eligibility")
-    col2.info("💳 Credit Card Policies")
-    col3.info("📋 Account Rules")
+    with col1:
+        st.markdown("""
+        <div class="feature-card">
+            <h2>🏠</h2>
+            <b>Loan Eligibility</b>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="feature-card">
+            <h2>💳</h2>
+            <b>Credit Card Policies</b>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col3:
+        st.markdown("""
+        <div class="feature-card">
+            <h2>📋</h2>
+            <b>Account Rules</b>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.divider()
 
 
-# ---------------- CHAT HISTORY ----------------
+# ================= CHAT HISTORY =================
 
 for message in st.session_state.messages:
+
     with st.chat_message(message["role"]):
+
         st.markdown(message["content"])
 
         if message.get("sources"):
             display_sources(message["sources"])
 
 
-# ---------------- CHAT INPUT ----------------
+# ================= CHAT INPUT =================
 
 question = st.chat_input("Ask a banking policy question...")
 
 if question:
+
     st.session_state.messages.append({
         "role": "user",
         "content": question
@@ -230,15 +352,22 @@ if question:
         st.markdown(question)
 
     with st.chat_message("assistant"):
+
+        status = st.empty()
+
+        status.info("🔍 Searching banking policies...")
+
         try:
-            with st.spinner("Searching banking policies..."):
-                response = requests.post(
-                    f"{API_URL}/ask",
-                    json={"question": question},
-                    timeout=120
-                )
-                response.raise_for_status()
-                data = response.json()
+            response = requests.post(
+                f"{API_URL}/ask",
+                json={"question": question},
+                timeout=120
+            )
+
+            response.raise_for_status()
+            data = response.json()
+
+            status.empty()
 
             answer = data.get("answer", "No answer found.")
             sources = data.get("sources", [])
@@ -254,5 +383,5 @@ if question:
                 "sources": sources
             })
 
-        except requests.RequestException as e:
-            st.error(f"Backend error: {e}")
+        except requests.RequestException:
+            status.error("Backend connection failed. Please try again.")
