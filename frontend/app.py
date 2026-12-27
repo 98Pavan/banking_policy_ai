@@ -13,7 +13,7 @@ API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 # ---------------- CSS ----------------
 
-st.markdown("""
+
 st.markdown("""
 <style>
 /* Main background */
@@ -85,7 +85,7 @@ st.markdown("""
 }
 </style>
 """, unsafe_allow_html=True)
-""", unsafe_allow_html=True)
+
 
 # ---------------- SESSION ----------------
 
