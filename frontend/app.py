@@ -82,17 +82,49 @@ st.markdown("""
     background-color: #102744 !important;
 }
 
+/* Dark sidebar */
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"] {
+    background-color: #102744 !important;
+}
+
+/* Upload area */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #1e3a5f !important;
+    border: 2px dashed #60a5fa !important;
+    border-radius: 12px;
+}
+
+/* Upload text */
+[data-testid="stFileUploaderDropzone"] * {
+    color: #e2e8f0 !important;
+}
+
+/* Upload buttons */
+[data-testid="stSidebar"] button {
+    background-color: #2563eb !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px;
+}
+
+/* Processing and success messages */
+[data-testid="stSidebar"] [data-testid="stAlert"] {
+    background-color: #164e63 !important;
+    border: 1px solid #22d3ee !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stAlert"] * {
+    color: #cffafe !important;
+}
+
+/* Sidebar headings and labels */
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3,
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label {
-    color: #ffffff !important;
-}
-
-[data-testid="stSidebar"] .stButton button {
-    background-color: #2563eb !important;
-    color: white !important;
+    color: #e2e8f0 !important;
 }
 </style>
 """, unsafe_allow_html=True)
