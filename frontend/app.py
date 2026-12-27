@@ -8,8 +8,10 @@ st.set_page_config(
     page_icon="🏦",
     layout="wide"
 )
+
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
+# ---------------- CSS ----------------
 
 st.markdown("""
 <style>
@@ -26,73 +28,59 @@ st.markdown("""
 [data-testid="stSidebar"] h3,
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label {
-    color: #ffffff !important;
-}
-
-[data-testid="stFileUploaderDropzone"] {
-    background: #ffffff !important;
-    border: 2px dashed #527dbb !important;
-    border-radius: 12px;
-}
-
-[data-testid="stFileUploaderDropzone"] * {
-    color: #17365d !important;
-}
-
-[data-testid="stFileUploaderDropzone"] button,
-[data-testid="stSidebar"] .stButton button {
-    background: #2463eb !important;
-    color: #ffffff !important;
-    border: 1px solid #6e9cff !important;
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-[data-testid="stFileUploaderDropzone"] button * {
-    color: #ffffff !important;
+    color: white !important;
 }
 
 .hero {
-    background: linear-gradient(120deg, #102744, #245ba8);
-    padding: 30px;
+    background: linear-gradient(120deg, #102744, #2563eb);
+    padding: 32px;
     border-radius: 18px;
-    margin-bottom: 24px;
+    margin-bottom: 25px;
+    color: white;
 }
 
 .hero h1 {
-    color: #ffffff !important;
+    color: white;
     margin: 0;
+    font-size: 36px;
 }
 
 .hero p {
-    color: #dbeafe !important;
-    margin-bottom: 0;
+    color: #dbeafe;
+    margin-top: 10px;
 }
 
 [data-testid="stChatMessage"] {
-    background: #ffffff;
+    background: white;
     border: 1px solid #dce5f0;
     border-radius: 16px;
     padding: 16px;
     margin-bottom: 12px;
 }
-/* Uploaded document success messages */
-[data-testid="stSidebar"] [data-testid="stAlert"] {
-    background-color: #e8f5e9 !important;
-    border: 1px solid #81c784 !important;
+
+[data-testid="stFileUploaderDropzone"] {
+    background: white;
+    border: 2px dashed #527dbb;
+    border-radius: 12px;
+}
+
+.stButton button {
     border-radius: 10px;
 }
 
-[data-testid="stSidebar"] [data-testid="stAlert"] * {
-    color: #1b5e20 !important;
+[data-testid="stSidebar"] .stButton button {
+    background: #2563eb;
+    color: white;
+    border: none;
 }
 
-/* Uploaded document names */
-[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] * {
-    color: #17365d !important;
+[data-testid="stSidebar"] .stButton button p {
+    color: white !important;
 }
 </style>
 """, unsafe_allow_html=True)
+
+# ---------------- SESSION ----------------
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -100,36 +88,38 @@ if "messages" not in st.session_state:
 if "documents" not in st.session_state:
     st.session_state.documents = []
 
+# ---------------- SOURCES ----------------
 
 def display_sources(sources):
     seen = set()
 
-    for source in sources:
-        if not isinstance(source, dict):
-            continue
+    with st.expander("📚 Policy Sources"):
+        for source in sources:
+            if not isinstance(source, dict):
+                continue
 
-        name = source.get("source", "Policy Document")
-        page = source.get("page", 1)
-        key = (name, page)
+            name = source.get("source", "Policy Document")
+            page = source.get("page", 1)
+            key = (name, page)
 
-        if key in seen:
-            continue
+            if key in seen:
+                continue
 
-        seen.add(key)
-        title = Path(name).stem.replace("_", " ").title()
+            seen.add(key)
 
-        with st.container(border=True):
-            st.write(f"📄 {title}")
+            title = Path(name).stem.replace("_", " ").title()
+
+            st.markdown(f"**📄 {title}**")
             st.caption(f"Policy document · Page {page}")
 
+# ---------------- SIDEBAR ----------------
 
-# Sidebar
 with st.sidebar:
     st.title("🏦 Banking Policy AI")
     st.caption("Intelligent Banking Assistant")
-    st.divider()
 
-    st.subheader("Policy Documents")
+    st.divider()
+    st.subheader("📂 Policy Documents")
 
     files = st.file_uploader(
         "Select policy PDFs",
@@ -167,51 +157,65 @@ with st.sidebar:
                 st.error(f"Upload failed: {e}")
 
     st.divider()
-    st.subheader("Uploaded Documents")
-
-    for doc in st.session_state.documents:
-        st.write(f"📄 {doc}")
+    st.subheader("📄 Uploaded Documents")
 
     if not st.session_state.documents:
         st.caption("No documents uploaded this session.")
 
+    for doc in st.session_state.documents:
+        st.write(f"📄 {doc}")
+
     st.divider()
 
-    if st.button("Clear Chat", use_container_width=True):
+    if st.button("🗑️ Clear Chat", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
 
+# ---------------- MAIN DASHBOARD ----------------
 
-# Main dashboard
 st.markdown("""
 <div class="hero">
-    <h1>Banking Policy Assistant</h1>
-    <p>Ask questions and discover answers from your banking policies.</p>
+    <h1>🏦 Banking Policy Assistant</h1>
+    <p>AI-powered policy search, document analysis,
+    and banking compliance assistance.</p>
 </div>
 """, unsafe_allow_html=True)
 
+# ---------------- WELCOME ----------------
+
 if not st.session_state.messages:
     st.subheader("How can I help you today?")
-    st.caption("Ask a question about your uploaded policies.")
+    st.caption("Upload a policy PDF and ask a question.")
 
     col1, col2, col3 = st.columns(3)
-    col1.info("🏠 Loan Eligibility")
-    col2.info("💳 Credit Card Policies")
-    col3.info("📋 Account Rules")
+
+    with col1:
+        st.info("🏠 **Loan Eligibility**")
+
+    with col2:
+        st.info("💳 **Credit Card Policies**")
+
+    with col3:
+        st.info("📋 **Account Rules**")
+
     st.divider()
 
+    st.markdown("**Example questions**")
+    st.caption("What are the loan eligibility requirements?")
+    st.caption("What documents are required for account opening?")
+    st.caption("What are the credit card policy rules?")
 
-# Chat history
+# ---------------- CHAT HISTORY ----------------
+
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
         if message.get("sources"):
-            st.caption("📚 Policy Sources")
             display_sources(message["sources"])
 
+# ---------------- CHAT INPUT ----------------
 
-# Chat input
 question = st.chat_input("Ask a banking policy question...")
 
 if question:
@@ -240,7 +244,6 @@ if question:
             st.markdown(answer)
 
             if sources:
-                st.caption("📚 Policy Sources")
                 display_sources(sources)
 
             st.session_state.messages.append({
