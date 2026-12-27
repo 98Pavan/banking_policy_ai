@@ -14,40 +14,67 @@ API_URL = os.getenv("API_URL", "http://localhost:8000")
 # ---------------- CSS ----------------
 
 st.markdown("""
+st.markdown("""
 <style>
+/* Main background */
 .stApp {
     background: #f4f7fb;
 }
 
-[data-testid="stSidebar"] {
-    background: #102744;
+/* Entire left sidebar */
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarUserContent"] {
+    background: #102744 !important;
 }
 
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label {
-    color: white !important;
+/* Sidebar text */
+[data-testid="stSidebar"] * {
+    color: #e2e8f0 !important;
 }
 
+/* Upload area */
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+    background: #1e3a5f !important;
+    border: 2px dashed #60a5fa !important;
+    border-radius: 12px;
+}
+
+/* Upload buttons */
+[data-testid="stSidebar"] button {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px;
+}
+
+/* Uploaded file background */
+[data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
+    background: #1e3a5f !important;
+    border-radius: 8px;
+}
+
+/* Processing and status messages */
+[data-testid="stSidebar"] [data-testid="stAlert"] {
+    background: #164e63 !important;
+    border: 1px solid #22d3ee !important;
+}
+
+/* Sidebar dividers */
+[data-testid="stSidebar"] hr {
+    border-color: #426184 !important;
+}
+
+/* Main dashboard */
 .hero {
     background: linear-gradient(120deg, #102744, #2563eb);
-    padding: 32px;
+    padding: 30px;
     border-radius: 18px;
-    margin-bottom: 25px;
-    color: white;
+    margin-bottom: 24px;
 }
 
-.hero h1 {
-    color: white;
-    margin: 0;
-    font-size: 36px;
-}
-
-.hero p {
-    color: #dbeafe;
-    margin-top: 10px;
+.hero h1, .hero p {
+    color: white !important;
 }
 
 [data-testid="stChatMessage"] {
@@ -55,78 +82,9 @@ st.markdown("""
     border: 1px solid #dce5f0;
     border-radius: 16px;
     padding: 16px;
-    margin-bottom: 12px;
-}
-
-[data-testid="stFileUploaderDropzone"] {
-    background: white;
-    border: 2px dashed #527dbb;
-    border-radius: 12px;
-}
-
-.stButton button {
-    border-radius: 10px;
-}
-
-[data-testid="stSidebar"] .stButton button {
-    background: #2563eb;
-    color: white;
-    border: none;
-}
-
-[data-testid="stSidebar"] .stButton button p {
-    color: white !important;
-}
-[data-testid="stSidebar"],
-[data-testid="stSidebarContent"] {
-    background-color: #102744 !important;
-}
-
-/* Dark sidebar */
-[data-testid="stSidebar"],
-[data-testid="stSidebarContent"] {
-    background-color: #102744 !important;
-}
-
-/* Upload area */
-[data-testid="stFileUploaderDropzone"] {
-    background-color: #1e3a5f !important;
-    border: 2px dashed #60a5fa !important;
-    border-radius: 12px;
-}
-
-/* Upload text */
-[data-testid="stFileUploaderDropzone"] * {
-    color: #e2e8f0 !important;
-}
-
-/* Upload buttons */
-[data-testid="stSidebar"] button {
-    background-color: #2563eb !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 10px;
-}
-
-/* Processing and success messages */
-[data-testid="stSidebar"] [data-testid="stAlert"] {
-    background-color: #164e63 !important;
-    border: 1px solid #22d3ee !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stAlert"] * {
-    color: #cffafe !important;
-}
-
-/* Sidebar headings and labels */
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label {
-    color: #e2e8f0 !important;
 }
 </style>
+""", unsafe_allow_html=True)
 """, unsafe_allow_html=True)
 
 # ---------------- SESSION ----------------
