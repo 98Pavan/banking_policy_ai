@@ -13,19 +13,17 @@ API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 # ---------------- CSS ----------------
 
-
 st.markdown("""
 <style>
-/* Main background */
 .stApp {
-    background: #f4f7fb;
+    background-color: #f4f7fb;
 }
 
-/* Entire left sidebar */
+/* Dark sidebar */
 [data-testid="stSidebar"],
 [data-testid="stSidebarContent"],
 [data-testid="stSidebarUserContent"] {
-    background: #102744 !important;
+    background-color: #102744 !important;
 }
 
 /* Sidebar text */
@@ -35,32 +33,32 @@ st.markdown("""
 
 /* Upload area */
 [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
-    background: #1e3a5f !important;
+    background-color: #1e3a5f !important;
     border: 2px dashed #60a5fa !important;
     border-radius: 12px;
 }
 
-/* Upload buttons */
+/* Sidebar buttons */
 [data-testid="stSidebar"] button {
-    background: #2563eb !important;
+    background-color: #2563eb !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 10px;
 }
 
-/* Uploaded file background */
+/* Uploaded files */
 [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
-    background: #1e3a5f !important;
+    background-color: #1e3a5f !important;
     border-radius: 8px;
 }
 
 /* Processing and status messages */
 [data-testid="stSidebar"] [data-testid="stAlert"] {
-    background: #164e63 !important;
+    background-color: #164e63 !important;
     border: 1px solid #22d3ee !important;
 }
 
-/* Sidebar dividers */
+/* Sidebar divider */
 [data-testid="stSidebar"] hr {
     border-color: #426184 !important;
 }
@@ -73,19 +71,24 @@ st.markdown("""
     margin-bottom: 24px;
 }
 
-.hero h1, .hero p {
-    color: white !important;
+.hero h1 {
+    color: #ffffff !important;
+    margin: 0;
+}
+
+.hero p {
+    color: #dbeafe !important;
 }
 
 [data-testid="stChatMessage"] {
-    background: white;
+    background-color: #ffffff;
     border: 1px solid #dce5f0;
     border-radius: 16px;
     padding: 16px;
+    margin-bottom: 12px;
 }
 </style>
 """, unsafe_allow_html=True)
-
 
 # ---------------- SESSION ----------------
 
@@ -94,6 +97,7 @@ if "messages" not in st.session_state:
 
 if "documents" not in st.session_state:
     st.session_state.documents = []
+
 
 # ---------------- SOURCES ----------------
 
@@ -119,13 +123,14 @@ def display_sources(sources):
             st.markdown(f"**📄 {title}**")
             st.caption(f"Policy document · Page {page}")
 
+
 # ---------------- SIDEBAR ----------------
 
 with st.sidebar:
     st.title("🏦 Banking Policy AI")
     st.caption("Intelligent Banking Assistant")
-
     st.divider()
+
     st.subheader("📂 Policy Documents")
 
     files = st.file_uploader(
@@ -166,11 +171,11 @@ with st.sidebar:
     st.divider()
     st.subheader("📄 Uploaded Documents")
 
-    if not st.session_state.documents:
-        st.caption("No documents uploaded this session.")
-
     for doc in st.session_state.documents:
         st.write(f"📄 {doc}")
+
+    if not st.session_state.documents:
+        st.caption("No documents uploaded this session.")
 
     st.divider()
 
@@ -178,17 +183,15 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
+
 # ---------------- MAIN DASHBOARD ----------------
 
 st.markdown("""
 <div class="hero">
     <h1>🏦 Banking Policy Assistant</h1>
-    <p>AI-powered policy search, document analysis,
-    and banking compliance assistance.</p>
+    <p>Ask questions and discover answers from your banking policies.</p>
 </div>
 """, unsafe_allow_html=True)
-
-# ---------------- WELCOME ----------------
 
 if not st.session_state.messages:
     st.subheader("How can I help you today?")
@@ -196,21 +199,12 @@ if not st.session_state.messages:
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.info("🏠 **Loan Eligibility**")
-
-    with col2:
-        st.info("💳 **Credit Card Policies**")
-
-    with col3:
-        st.info("📋 **Account Rules**")
+    col1.info("🏠 Loan Eligibility")
+    col2.info("💳 Credit Card Policies")
+    col3.info("📋 Account Rules")
 
     st.divider()
 
-    st.markdown("**Example questions**")
-    st.caption("What are the loan eligibility requirements?")
-    st.caption("What documents are required for account opening?")
-    st.caption("What are the credit card policy rules?")
 
 # ---------------- CHAT HISTORY ----------------
 
@@ -220,6 +214,7 @@ for message in st.session_state.messages:
 
         if message.get("sources"):
             display_sources(message["sources"])
+
 
 # ---------------- CHAT INPUT ----------------
 
